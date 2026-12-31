@@ -1,4 +1,25 @@
 {
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [
+        { "type": "host", "value": "cosweet.vercel.app" }
+      ],
+      "destination": "https://www.cosweet.my.id/:path*",
+      "permanent": true
+    }
+  ],
+  "headers": [
+    {
+      "source": "/:path*",
+      "has": [
+        { "type": "host", "value": "cosweet.vercel.app" }
+      ],
+      "headers": [
+        { "key": "X-Robots-Tag", "value": "noindex, nofollow" }
+      ]
+    }
+  ],
   "rewrites": [
     { "source": "/berita/kolaborasi-telkom-university", "destination": "/berita/kolaborasi-telkom-university.html" },
     { "source": "/berita/kolaborasi-telkom-university-en", "destination": "/berita/kolaborasi-telkom-university-en.html" },
