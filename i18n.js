@@ -21,15 +21,15 @@ window.COSWEET_I18N = {
         navWaBtn: "Hubungi WhatsApp",
         mobileWaBtn: "Hubungi via WhatsApp",
 
-        // WhatsApp Messages
-        waGeneral: "Halo CoSweet, saya tertarik dengan produk gula kelapa alami...",
+        // WhatsApp Messages (khusus tombol produk, pemesanan, grosir, reseller, & katalog)
+        waOrder: "Halo CoSweet, saya ingin memesan produk gula kelapa organik CoSweet.",
         waWholesale: "Halo CoSweet, saya tertarik untuk pembelian grosir / ekspor gula kelapa organik. Mohon informasi harga, MOQ, dan spesifikasinya.",
         waReseller: "Halo CoSweet, saya tertarik untuk bergabung sebagai reseller / mitra distributor produk CoSweet. Mohon informasi syarat dan ketentuannya.",
         waCatalog: "Halo CoSweet, saya ingin meminta katalog produk lengkap (PDF) beserta daftar harga terbaru. Terima kasih.",
-        waProduct1: "Halo CoSweet, saya tertarik untuk memesan Cosweet Coconut Sugar Powder...",
-        waProduct2: "Halo CoSweet, saya tertarik untuk memesan Cosweet Coconut Sugar Cube...",
-        waProduct3: "Halo CoSweet, saya tertarik untuk memesan Gula Semut Stik Sachet...",
-        waProduct4: "Halo CoSweet, saya tertarik untuk memesan Cosweet Coconut Syrup Alami 320g...",
+        waProduct1: "Halo CoSweet, saya tertarik untuk memesan Cosweet Coconut Sugar Powder. Mohon informasi harga dan ketersediaannya.",
+        waProduct2: "Halo CoSweet, saya tertarik untuk memesan Cosweet Coconut Sugar Cube. Mohon informasi harga dan ketersediaannya.",
+        waProduct3: "Halo CoSweet, saya tertarik untuk memesan Gula Semut Stik Sachet. Mohon informasi harga dan ketersediaannya.",
+        waProduct4: "Halo CoSweet, saya tertarik untuk memesan Cosweet Coconut Syrup Alami 320g. Mohon informasi harga dan ketersediaannya.",
 
         // Hero Section
         heroTitle: "Keharmonisan Rasa Manis Alami &amp; Sehat bersama CoSweet",
@@ -179,15 +179,15 @@ window.COSWEET_I18N = {
         navWaBtn: "WhatsApp Us",
         mobileWaBtn: "Contact via WhatsApp",
 
-        // WhatsApp Messages
-        waGeneral: "Hello CoSweet, I am interested in your organic coconut sugar products for inquiry / export...",
+        // WhatsApp Messages (specific to order, product, wholesale, reseller & catalog buttons)
+        waOrder: "Hello CoSweet, I would like to order your organic coconut sugar products.",
         waWholesale: "Hello CoSweet, I am interested in wholesale / export orders for your organic coconut sugar. Please share pricing, MOQ, and specifications.",
         waReseller: "Hello CoSweet, I am interested in becoming a distributor / reseller partner for CoSweet products. Please share partnership details.",
         waCatalog: "Hello CoSweet, could you please share your complete product catalog (PDF) and latest price list? Thank you.",
-        waProduct1: "Hello CoSweet, I would like to inquire about ordering Cosweet Coconut Sugar Powder...",
-        waProduct2: "Hello CoSweet, I would like to inquire about ordering Cosweet Coconut Sugar Cube...",
-        waProduct3: "Hello CoSweet, I would like to inquire about ordering Coconut Sugar Stick Sachets...",
-        waProduct4: "Hello CoSweet, I would like to inquire about ordering Cosweet Organic Coconut Syrup 320g...",
+        waProduct1: "Hello CoSweet, I would like to order Cosweet Coconut Sugar Powder. Could you please share pricing and availability?",
+        waProduct2: "Hello CoSweet, I would like to order Cosweet Coconut Sugar Cube. Could you please share pricing and availability?",
+        waProduct3: "Hello CoSweet, I would like to order Coconut Sugar Stick Sachets. Could you please share pricing and availability?",
+        waProduct4: "Hello CoSweet, I would like to order Cosweet Organic Coconut Syrup 320g. Could you please share pricing and availability?",
 
         // Hero Section
         heroTitle: "The Harmony of Natural &amp; Healthy Sweetness with CoSweet",

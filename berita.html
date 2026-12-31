@@ -329,9 +329,7 @@
             const waText = `${cleanTitle}\n${shareUrl}`;
             document.getElementById('share-wa').href = `https://api.whatsapp.com/send?text=${encodeURIComponent(waText)}`;
 
-            if (dict.waGeneral) {
-                document.getElementById('float-wa').href = `https://wa.me/6282243607877?text=${encodeURIComponent(dict.waGeneral)}`;
-            }
+            document.getElementById('float-wa').href = 'https://wa.me/6282243607877';
 
             // Related articles grid
             const readMoreText = isEn ? 'Read More' : 'Baca Selengkapnya';
