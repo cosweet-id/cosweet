@@ -23,6 +23,9 @@ window.COSWEET_I18N = {
 
         // WhatsApp Messages
         waGeneral: "Halo CoSweet, saya tertarik dengan produk gula kelapa alami...",
+        waWholesale: "Halo CoSweet, saya tertarik untuk pembelian grosir / ekspor gula kelapa organik. Mohon informasi harga, MOQ, dan spesifikasinya.",
+        waReseller: "Halo CoSweet, saya tertarik untuk bergabung sebagai reseller / mitra distributor produk CoSweet. Mohon informasi syarat dan ketentuannya.",
+        waCatalog: "Halo CoSweet, saya ingin meminta katalog produk lengkap (PDF) beserta daftar harga terbaru. Terima kasih.",
         waProduct1: "Halo CoSweet, saya tertarik untuk memesan Cosweet Coconut Sugar Powder...",
         waProduct2: "Halo CoSweet, saya tertarik untuk memesan Cosweet Coconut Sugar Cube...",
         waProduct3: "Halo CoSweet, saya tertarik untuk memesan Gula Semut Stik Sachet...",
@@ -44,12 +47,12 @@ window.COSWEET_I18N = {
         aboutCard3Title: "Sertifikasi",
         aboutCard3Desc: "Memenuhi standar kualitas produk alami yang diakui untuk keamanan dan mutu produk.",
         aboutCard4Title: "Pemberdayaan",
-        aboutCard4Desc: "Berkomitmen memberdayakan dan meningkatkan kesejahteraan petani &amp; penderes lokal Banjarnegara.",
+        aboutCard4Desc: "Berkomitmen memberdayakan dan meningkatkan kesejahteraan petani &amp; penderes lokal Banyumas.",
 
         // Video Profile Section
         videoEyebrow: "Video Profil",
         videoTitle: "Mengenal Lebih Dekat CoSweet",
-        videoDesc: "Kisah dedikasi bersama para penderes lokal Banjarnegara dalam mengolah nira murni kelapa menjadi gula alami berkualitas ekspor.",
+        videoDesc: "Kisah dedikasi bersama para penderes lokal Banyumas dalam mengolah nira murni kelapa menjadi gula alami berkualitas ekspor.",
 
         // Products Section
         productsTitle: "Katalog Produk",
@@ -153,7 +156,7 @@ window.COSWEET_I18N = {
         footerServiceTitle: "Layanan",
         footerServiceWholesale: "Pembelian Grosir",
         footerServiceReseller: "Kemitraan (Reseller)",
-        footerServiceCatalog: "Katalog PDF",
+        footerServiceCatalog: "Minta Katalog (PDF)",
         footerServiceCS: "Hubungi CS",
         footerOrderTitle: "Pemesanan Langsung",
         footerOrderWa: "WhatsApp Official",
@@ -178,6 +181,9 @@ window.COSWEET_I18N = {
 
         // WhatsApp Messages
         waGeneral: "Hello CoSweet, I am interested in your organic coconut sugar products for inquiry / export...",
+        waWholesale: "Hello CoSweet, I am interested in wholesale / export orders for your organic coconut sugar. Please share pricing, MOQ, and specifications.",
+        waReseller: "Hello CoSweet, I am interested in becoming a distributor / reseller partner for CoSweet products. Please share partnership details.",
+        waCatalog: "Hello CoSweet, could you please share your complete product catalog (PDF) and latest price list? Thank you.",
         waProduct1: "Hello CoSweet, I would like to inquire about ordering Cosweet Coconut Sugar Powder...",
         waProduct2: "Hello CoSweet, I would like to inquire about ordering Cosweet Coconut Sugar Cube...",
         waProduct3: "Hello CoSweet, I would like to inquire about ordering Coconut Sugar Stick Sachets...",
@@ -308,7 +314,7 @@ window.COSWEET_I18N = {
         footerServiceTitle: "Services",
         footerServiceWholesale: "Wholesale &amp; Export",
         footerServiceReseller: "Distributor &amp; Reseller",
-        footerServiceCatalog: "PDF Catalog",
+        footerServiceCatalog: "Request PDF Catalog",
         footerServiceCS: "Customer Support",
         footerOrderTitle: "Direct Inquiry",
         footerOrderWa: "Official WhatsApp",
