@@ -1,6 +1,14 @@
 {
   "redirects": [
     {
+      "source": "/",
+      "has": [
+        { "type": "host", "value": "cosweet.vercel.app" }
+      ],
+      "destination": "https://www.cosweet.my.id/",
+      "permanent": true
+    },
+    {
       "source": "/:path*",
       "has": [
         { "type": "host", "value": "cosweet.vercel.app" }
@@ -10,6 +18,15 @@
     }
   ],
   "headers": [
+    {
+      "source": "/",
+      "has": [
+        { "type": "host", "value": "cosweet.vercel.app" }
+      ],
+      "headers": [
+        { "key": "X-Robots-Tag", "value": "noindex, nofollow" }
+      ]
+    },
     {
       "source": "/:path*",
       "has": [
