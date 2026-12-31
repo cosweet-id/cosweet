@@ -179,15 +179,6 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // ==========================================
-    // 9. KEYBOARD MODAL CONTROLS (ESCAPE KEY)
-    // ==========================================
-    document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape') {
-            closeNewsModal();
-        }
-    });
-
     // Inisialisasi bahasa (URL ?lang=en/id -> localStorage -> default 'id') & berita
     initLanguage();
 
@@ -199,7 +190,6 @@ document.addEventListener('DOMContentLoaded', () => {
 // 10. SISTEM 2 BAHASA (INDONESIA & ENGLISH)
 // ==========================================
 let currentLang = 'id';
-let activeNewsId = null;
 
 function getDict(lang) {
     const dictMap = window.COSWEET_I18N || {};
@@ -289,12 +279,6 @@ function setLanguage(lang) {
     renderInstagramFeed();
     renderExportMapChips();
     updateExportMapLabels();
-
-    // Jika modal berita sedang terbuka, perbarui isinya ke bahasa baru
-    const modal = document.getElementById('news-modal');
-    if (modal && !modal.classList.contains('hidden') && activeNewsId) {
-        openNewsModal(activeNewsId);
-    }
 }
 
 window.setLanguage = setLanguage;
@@ -302,21 +286,6 @@ window.setLanguage = setLanguage;
 // ==========================================
 // 11. SISTEM PUSAT BERITA & EDUKASI DINAMIS
 // ==========================================
-
-// Helper: Cari data artikel berdasarkan id
-function findArticle(identifier) {
-    const list = getActiveNewsList();
-    if (!list || !list.length) return null;
-    if (!identifier) return list[0];
-
-    // Dukungan format lama: 'news-modal-1' -> 'berita-1'
-    if (typeof identifier === 'string' && identifier.startsWith('news-modal-')) {
-        const num = identifier.replace('news-modal-', '');
-        identifier = 'berita-' + num;
-    }
-
-    return list.find(b => b.id === identifier || b.id === 'berita-' + identifier) || list[0];
-}
 
 // Render daftar kartu berita di halaman utama (#news-grid) mengikuti gaya kartu editorial bersih
 function renderNewsGrid() {
@@ -357,217 +326,6 @@ function renderNewsGrid() {
             </a>
         `;
     }).join('');
-}
-
-// Render blok-blok isi konten artikel menjadi HTML rapi
-function renderKontenBlocks(konten) {
-    if (typeof konten === 'string') {
-        return konten;
-    }
-    if (!Array.isArray(konten)) {
-        return '<p class="text-gray-600">Konten belum tersedia.</p>';
-    }
-
-    return konten.map(block => {
-        switch (block.tipe) {
-            case 'pembuka':
-                return `<p class="font-medium text-gray-800 text-lg sm:text-xl leading-relaxed mb-5">${block.teks}</p>`;
-            case 'paragraf':
-                return `<p class="text-gray-700 leading-relaxed mb-5 text-base sm:text-lg">${block.teks}</p>`;
-            case 'subjudul':
-                return `<h2 class="text-xl sm:text-2xl font-heading font-bold text-forest pt-3 mb-3">${block.teks}</h2>`;
-            case 'highlight':
-                return `
-                    <div class="bg-cream border-l-4 border-sage p-4 rounded-r-xl my-5">
-                        <p class="text-sm sm:text-base text-gray-700 leading-relaxed">
-                            ${block.judul ? `<strong>${block.judul}</strong> ` : ''}${block.teks}
-                        </p>
-                    </div>`;
-            case 'list':
-                return `
-                    <ul class="list-disc pl-6 space-y-2 text-gray-700 my-5 text-base sm:text-lg">
-                        ${(block.items || []).map(li => `<li>${li}</li>`).join('')}
-                    </ul>`;
-            case 'tips':
-                return `
-                    <div class="bg-forest/5 p-6 rounded-2xl border border-forest/15 my-6">
-                        <h3 class="font-heading font-bold text-forest text-lg mb-2 flex items-center gap-2">
-                            <i class="fa-solid ${block.icon || 'fa-lightbulb'} text-caramel"></i> ${block.judul || 'Tips Sehat:'}
-                        </h3>
-                        <p class="text-sm sm:text-base text-gray-600 leading-relaxed">${block.teks}</p>
-                    </div>`;
-            case 'grid-cards':
-                return `
-                    <div class="grid sm:grid-cols-2 gap-4 my-5">
-                        ${(block.cards || []).map(c => `
-                            <div class="bg-cream p-4 rounded-xl border border-gray-200">
-                                <h4 class="font-bold text-forest text-sm mb-1 flex items-center gap-1.5">
-                                    <i class="fa-solid ${c.icon} ${c.iconColor || 'text-caramel'}"></i> ${c.judul}
-                                </h4>
-                                <p class="text-xs sm:text-sm text-gray-600 leading-relaxed">${c.teks}</p>
-                            </div>
-                        `).join('')}
-                    </div>`;
-            case 'resep':
-                return `
-                    <div class="bg-forest/5 p-6 rounded-2xl border border-forest/15 my-6">
-                        <p class="font-bold text-forest mb-2">${block.judul || 'Bahan-Bahan Utama:'}</p>
-                        <ul class="text-sm text-gray-700 list-disc pl-5 space-y-1 mb-3">
-                            ${(block.bahan || []).map(b => `<li>${b}</li>`).join('')}
-                        </ul>
-                        ${block.catatan ? `<p class="text-sm text-gray-600 italic">${block.catatan}</p>` : ''}
-                    </div>`;
-            case 'galeri':
-                return `
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 my-6">
-                        ${(block.items || []).map(img => `
-                            <figure class="rounded-2xl overflow-hidden border border-gray-100 bg-cream shadow-sm group">
-                                <div class="aspect-[4/3] overflow-hidden bg-gray-100">
-                                    <img src="${img.src}" alt="${img.caption || 'Dokumentasi Ekspor CoSweet'}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
-                                </div>
-                                ${img.caption ? `<figcaption class="text-xs text-gray-600 px-3.5 py-2.5 leading-relaxed">${img.caption}</figcaption>` : ''}
-                            </figure>
-                        `).join('')}
-                    </div>`;
-            default:
-                return block.teks ? `<p class="text-gray-700 leading-relaxed mb-4">${block.teks}</p>` : '';
-        }
-    }).join('');
-}
-
-// Buka Modal Berita secara Dinamis
-function openNewsModal(identifier) {
-    const article = findArticle(identifier);
-    if (!article) return;
-
-    activeNewsId = article.id;
-
-    const modal = document.getElementById('news-modal');
-    if (!modal) return;
-
-    // Isi Badge Kategori & Waktu Baca
-    const badgeEl = document.getElementById('news-modal-badge');
-    if (badgeEl) {
-        badgeEl.innerHTML = `<i class="fa-solid ${article.kategoriIcon || 'fa-tag'} mr-1"></i> ${article.kategori}`;
-    }
-    const readtimeEl = document.getElementById('news-modal-readtime');
-    if (readtimeEl) {
-        readtimeEl.innerHTML = `<i class="fa-regular fa-clock mr-1"></i> ${article.waktuBaca || '4 Menit Baca'}`;
-    }
-
-    // Isi Judul Artikel
-    const titleEl = document.getElementById('news-modal-title');
-    if (titleEl) titleEl.textContent = article.judul;
-
-    // Isi Penulis
-    const authorAvatarEl = document.getElementById('news-modal-author-avatar');
-    if (authorAvatarEl) authorAvatarEl.textContent = article.inisialPenulis || 'CS';
-
-    const authorNameEl = document.getElementById('news-modal-author-name');
-    if (authorNameEl) authorNameEl.textContent = article.penulis;
-
-    const authorDescEl = document.getElementById('news-modal-author-desc');
-    if (authorDescEl) authorDescEl.textContent = article.keteranganPenulis;
-
-    // Isi Gambar & Caption
-    const imageEl = document.getElementById('news-modal-image');
-    if (imageEl) {
-        imageEl.src = article.gambar;
-        imageEl.alt = article.judul;
-    }
-    const captionEl = document.getElementById('news-modal-caption');
-    if (captionEl) captionEl.textContent = article.captionGambar || '';
-
-    // Isi Konten Body
-    const bodyEl = document.getElementById('news-modal-body');
-    if (bodyEl) {
-        bodyEl.innerHTML = renderKontenBlocks(article.konten);
-    }
-
-    // Update Share Buttons (WhatsApp Chat / Status)
-    const encodedTitle = encodeURIComponent(article.judul);
-    const currentUrl = encodeURIComponent(window.location.href);
-    const waShare = document.getElementById('news-modal-share-wa');
-    if (waShare) waShare.href = `https://api.whatsapp.com/send?text=${encodedTitle}%0A%0A${currentUrl}`;
-
-    // Render Artikel Lainnya
-    const relatedContainer = document.getElementById('news-modal-related');
-    const list = getActiveNewsList();
-    if (relatedContainer && list.length > 0) {
-        const others = list.filter(b => b.id !== article.id);
-        relatedContainer.innerHTML = others.map(other => `
-            <div onclick="switchNewsModal('${other.id}')" class="p-4 rounded-2xl bg-cream hover:bg-sage/15 transition cursor-pointer border border-gray-100 group">
-                <span class="text-xs font-bold text-sage">${other.kategori}</span>
-                <h4 class="font-bold text-forest group-hover:text-caramel transition text-sm mt-1 leading-snug">
-                    ${other.judul} &rarr;
-                </h4>
-            </div>
-        `).join('');
-    }
-
-    // Tampilkan Modal
-    modal.classList.remove('hidden');
-    modal.classList.add('flex');
-    document.body.style.overflow = 'hidden';
-}
-
-// Tutup Modal Berita
-function closeNewsModal() {
-    const modal = document.getElementById('news-modal');
-    if (modal) {
-        modal.classList.add('hidden');
-        modal.classList.remove('flex');
-        document.body.style.overflow = '';
-    }
-    activeNewsId = null;
-}
-
-// Berpindah antar artikel di dalam modal
-function switchNewsModal(targetId) {
-    const modalContent = document.querySelector('#news-modal > div:last-child');
-    if (modalContent) {
-        modalContent.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-    setTimeout(() => {
-        openNewsModal(targetId);
-    }, 120);
-}
-
-// ==========================================
-// 11. UTILITY SHARING & CLIPBOARD
-// ==========================================
-
-function copyArticleLink(btn) {
-    const currentUrl = window.location.href;
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(currentUrl).then(() => {
-            showCopiedFeedback(btn);
-        }).catch(() => {
-            fallbackCopy(currentUrl, btn);
-        });
-    } else {
-        fallbackCopy(currentUrl, btn);
-    }
-}
-
-function fallbackCopy(text, btn) {
-    const tempInput = document.createElement('input');
-    tempInput.value = text;
-    document.body.appendChild(tempInput);
-    tempInput.select();
-    document.execCommand('copy');
-    document.body.removeChild(tempInput);
-    showCopiedFeedback(btn);
-}
-
-function showCopiedFeedback(btn) {
-    const originalHTML = btn.innerHTML;
-    const dict = getDict(currentLang);
-    const copiedText = dict.newsCopied || 'Tersalin!';
-    btn.innerHTML = `<i class="fa-solid fa-check text-green-500"></i> <span class="text-green-600 font-bold">${copiedText}</span>`;
-    setTimeout(() => {
-        btn.innerHTML = originalHTML;
-    }, 2000);
 }
 
 // ==========================================
