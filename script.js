@@ -267,7 +267,7 @@ function setLanguage(lang) {
     document.querySelectorAll('[data-i18n-wa]').forEach(el => {
         const key = el.getAttribute('data-i18n-wa');
         if (dict[key]) {
-            el.href = `https://wa.me/6281234567890?text=${encodeURIComponent(dict[key])}`;
+            el.href = `https://wa.me/6282243607877?text=${encodeURIComponent(dict[key])}`;
         }
     });
 
